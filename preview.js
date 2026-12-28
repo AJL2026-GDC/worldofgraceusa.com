@@ -10,8 +10,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".opts button,.seg button,.amts button,.opt");
     if (b) {
-      const group = b.parentElement;
-      group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
       const next = document.querySelector(".nav2 .btn:not(.line)");
       if (next) next.disabled = false;
       return;
@@ -20,9 +19,8 @@
     if (btn) {
       e.preventDefault();
       const host = btn.closest("form") || btn.closest(".card");
-      let n = host.querySelector(".preview-note");
-      if (!n) {
-        n = document.createElement("div");
+      if (!host.querySelector(".preview-note")) {
+        const n = document.createElement("div");
         n.className = "okmsg preview-note";
         n.setAttribute("role", "status");
         n.textContent = msg;
